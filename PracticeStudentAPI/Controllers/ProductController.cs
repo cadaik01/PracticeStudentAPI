@@ -1,4 +1,5 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 using PracticeStudentAPI.Data;
 using PracticeStudentAPI.Models;
 
@@ -6,23 +7,23 @@ namespace PracticeStudentAPI.Controllers
 {
     [Route("api/[controller]")]// => /api/products
     [ApiController] //auto return 400 when validation fails
-    public class ProductController : ControllerBase
+    public class ProductsController : ControllerBase
     {
         private readonly CatalogDbContext _db;
-        public PRoductsController (CatalogDbContext db)
+        public ProductsController (CatalogDbContext db)
         {
             _db = db;
         }
         // GET: /api/products & /api/products?search=abc
         [HttpGet]
-        public async Task<ActionResult<List<Product>> GetAll([FromQuery] string? search)
+        public async Task<ActionResult<List<Product>>> GetAll([FromQuery] string? search)
         {
             var query = _db.Products.AsQueryable();
             if (!string.IsNullOrWhiteSpace(search))
             {
                 query = query.Where( p => p.Name.Contains(search));
             }
-            return await query.OrderBy(p => p.Name).ToListAsync();
+            return await query.OrderBy(p => p.Id).ToListAsync();
         }
         // GET: /api/products/1
         [HttpGet("id")]
@@ -52,7 +53,7 @@ namespace PracticeStudentAPI.Controllers
             return CreatedAtAction(nameof(GetById), new { id = product.Id }, product);
         }
         //PUT /api/products/1
-        [HttpPut("{id")]
+        [HttpPut("{id}")]
         public async Task<ActionResult<Product>> Update (int id, ProductInput input)
         {
             var product = await _db.Products.FindAsync(id);

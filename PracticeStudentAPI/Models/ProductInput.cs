@@ -4,7 +4,7 @@ namespace PracticeStudentAPI.Models
 {
     public class ProductInput
     {
-        [Required(ErrorMessage = "Name is required"))]
+        [Required(ErrorMessage = "Name is required")]
         [StringLength(80, MinimumLength = 2, ErrorMessage = "Name must be between 2 and 80 characters")]
         public string Name { get; set; } = string.Empty;
         [Range(1000, 1000000000, ErrorMessage = "Price must be between 1000 and 1000000000")]
